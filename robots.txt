@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haleem1822-ai.github.io/medblocks/sitemap.xml

@@ -127,8 +127,8 @@ body::after {
     backdrop-filter: blur(6px);
 }
 .mb-lang { display: inline-flex; border: 1px solid var(--hairline); border-radius: 999px; overflow: hidden; background: var(--white); }
-.mb-lang button { appearance: none; background: transparent; border: 0; padding: 6px 12px; font: inherit; font-size: 12px; line-height: 1; color: var(--ink-2); cursor: pointer; min-height: 30px; }
-.mb-lang button[aria-pressed="true"] { background: var(--teal-ink); color: #fff; }
+.mb-lang a, .mb-lang button { appearance: none; background: transparent; border: 0; padding: 6px 12px; font: inherit; font-size: 12px; line-height: 1; color: var(--ink-2); cursor: pointer; min-height: 30px; text-decoration: none; display: inline-flex; align-items: center; }
+.mb-lang a[aria-current="true"], .mb-lang button[aria-pressed="true"] { background: var(--teal-ink); color: #fff; }
 .mb-nav { display: flex; flex-wrap: wrap; gap: 18px; padding-inline-start: 10px; }
 .mb-topbar .mb-nav { border-bottom: 0; }
 .mb-nav a { padding: 8px 2px; color: var(--ink-2); text-decoration: none; font-size: 14px; border-bottom: 2px solid transparent; }

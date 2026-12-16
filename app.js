@@ -1,9 +1,19 @@
-/* المنصة: توجيه بسيط بالهاش، عربي وإنجليزي، ومحتوى من content.js */
+/* المنصة: صفحات ثابتة على مسارات حقيقية (عربي على الأصل، وإنجليزي تحت /en/)،
+   المحتوى من content.js، والصفحات بتتولد بـ build.mjs.
+   لو غيّرت content.js شغّل: node build.mjs  عشان الصفحات الثابتة تتحدّث. */
 (function () {
   const data = window.MEDBLOCKS;
   const blocks = data.blocks;
   const config = data.config;
-  const app = document.getElementById('app');
+
+  /* عنوان الموقع على النت. لو ربط دومين جديد: غيّر origin و base هنا وفي build.mjs. */
+  const SITE = { origin: 'https://haleem1822-ai.github.io', base: '/medblocks/' };
+
+  const sitePath = (route, l) => `${SITE.base}${l === 'en' ? 'en/' : ''}${route}`;
+  const siteUrl = (route, l) => `${SITE.origin}${sitePath(route, l)}`;
+  const asset = (file) => (/^https?:/i.test(file) ? file : `${SITE.base}${file}`);
+
+  let lang = 'ar';
 
   const T = {
     ar: {
@@ -130,7 +140,6 @@
     },
   };
 
-
   const ICON_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   const ICONS = {
     basics: `<svg ${ICON_ATTR}><path d="M12 3.2l8 4.3-8 4.3-8-4.3 8-4.3z"/><path d="M4 12l8 4.3 8-4.3"/><path d="M4 16.4l8 4.3 8-4.3"/></svg>`,
@@ -140,10 +149,6 @@
     git: `<svg ${ICON_ATTR}><path d="M12.2 12.4a1.8 1.8 0 1 1-1.8 1.8 3.6 3.6 0 0 0 3.6 3.6 5.4 5.4 0 0 0 5.4-5.4 7.2 7.2 0 0 0-7.2-7.2A9 9 0 0 0 3.2 14.2"/></svg>`,
     neuro: `<svg ${ICON_ATTR}><path d="M12 6a3 3 0 0 0-5.2 1.5 3 3 0 0 0-1.5 4.7 3 3 0 0 0 1.3 4.3A3 3 0 0 0 12 18.5"/><path d="M12 6a3 3 0 0 1 5.2 1.5 3 3 0 0 1 1.5 4.7 3 3 0 0 1-1.3 4.3A3 3 0 0 1 12 18.5"/><path d="M12 6v12.5"/><path d="M12 18.5v2.3"/><path d="M9.4 9.6h1.4M9.7 13.4h1.3M13.2 9.6h1.4M13 13.4h1.3"/></svg>`,
   };
-  const icon = (slug) => `<span class="mb-block-icon">${ICONS[slug] || ''}</span>`;
-
-  let lang = 'ar';
-  try { lang = localStorage.getItem('medblocks-lang') === 'en' ? 'en' : 'ar'; } catch (e) { lang = 'ar'; }
 
   const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fill = (template, values) => Object.keys(values).reduce((text, key) => text.split(`%${key}%`).join(values[key]), template);
@@ -157,6 +162,8 @@
   const lessonTitle = (lesson) => (lang === 'ar' ? lesson.title : lesson.term);
   const lessonTerm = (lesson) => (lang === 'ar' ? lesson.term : '');
 
+  const icon = (slug) => `<span class="mb-block-icon">${ICONS[slug] || ''}</span>`;
+
   function videoHref(video) {
     if (video.provider === 'youtube') return `https://www.youtube.com/watch?v=${video.id}`;
     if (video.provider === 'vimeo') return `https://vimeo.com/${video.id}`;
@@ -165,10 +172,10 @@
 
   function player(lesson, t) {
     if (lesson.video && lesson.video.provider === 'file') {
-      const poster = lesson.video.poster ? ` poster="${esc(lesson.video.poster)}"` : '';
+      const poster = lesson.video.poster ? ` poster="${esc(asset(lesson.video.poster))}"` : '';
       return `<video class="mb-video" controls playsinline preload="metadata"${poster}>
-        <source src="${esc(lesson.video.id)}" type="video/mp4">
-        <a class="mb-player-link" href="${esc(lesson.video.id)}">${t.videoPlay}</a>
+        <source src="${esc(asset(lesson.video.id))}" type="video/mp4">
+        <a class="mb-player-link" href="${esc(asset(lesson.video.id))}">${t.videoPlay}</a>
       </video>`;
     }
     if (lesson.video) {
@@ -213,7 +220,7 @@
 
   function blockCard(block, t) {
     const place = where(block);
-    return `<a class="mb-block-card mb-accent-${block.slug}" href="#/blocks/${block.slug}">
+    return `<a class="mb-block-card mb-accent-${block.slug}" href="${sitePath(`blocks/${block.slug}/`, lang)}">
       <div class="mb-block-top">
         <span class="mb-chip${block.free ? ' mb-chip-free' : ''}">${block.free ? t.chipFree : t.price}</span>
         <span class="mb-block-count">${t.lessonCount(block.lessons.length)}</span>
@@ -255,7 +262,7 @@
     return [
       `<section class="mb-hero-panel">
         ${header(t, t.home.title, t.home.fact, t.home.intro)}
-        <figure class="mb-hero"><img src="cover-art.png" alt="${esc(t.home.heroAlt)}" width="1600" height="900" loading="lazy"><figcaption>${t.home.heroCaption}</figcaption></figure>
+        <figure class="mb-hero"><img src="${asset('cover-art.png')}" alt="${esc(t.home.heroAlt)}" width="1600" height="900" loading="lazy"><figcaption>${t.home.heroCaption}</figcaption></figure>
       </section>`,
       group(t.home.freeLabel, t.home.freeHeading,
         `<p>${esc(fill(t.home.freeBody, { price: t.price }))}</p>
@@ -265,7 +272,7 @@
       group(t.home.howLabel, t.home.howHeading, steps(t.home.steps)),
       group(t.home.priceLabel, t.home.priceHeading,
         `<p>${esc(fill(t.home.priceBody, { price: t.price }))}</p>
-         <a class="mb-cta" href="#/subscribe">${esc(fill(t.home.cta, { price: t.price }))}</a>`),
+         <a class="mb-cta" href="${sitePath('subscribe/', lang)}">${esc(fill(t.home.cta, { price: t.price }))}</a>`),
     ].join('');
   }
 
@@ -279,7 +286,7 @@
   function blockPage(slug, t) {
     const block = findBlock(slug);
     if (!block) {
-      return group('', t.blocks.title, `<a class="mb-cta mb-cta-secondary" href="#/blocks">${t.block.allBlocks}</a>`);
+      return group('', t.blocks.title, `<a class="mb-cta mb-cta-secondary" href="${sitePath('blocks/', lang)}">${t.block.allBlocks}</a>`);
     }
     const free = block.lessons.filter((lesson) => lesson.free);
     const locked = block.lessons.filter((lesson) => !lesson.free);
@@ -290,12 +297,12 @@
     parts.push(block.free
       ? group(t.block.priceLabel, t.block.freeHeadingBlock,
         `<div class="mb-callout"><span class="mb-callout-title">${t.block.freeCalloutTitle}</span><p>${esc(fill(t.block.freeCalloutBody, { price: t.price }))}</p></div>
-         <a class="mb-cta" href="#/subscribe">${esc(fill(t.home.cta, { price: t.price }))}</a>`)
+         <a class="mb-cta" href="${sitePath('subscribe/', lang)}">${esc(fill(t.home.cta, { price: t.price }))}</a>`)
       : group(t.block.priceLabel, t.block.openHeading,
         `<div class="mb-callout"><span class="mb-callout-title">${esc(fill(t.block.calloutTitle, { price: t.price }))}</span><p>${t.block.calloutBody}</p></div>
          <div class="mb-actions">
-           <a class="mb-cta" href="#/subscribe">${esc(fill(t.block.openBlock, { name: name(block) }))}</a>
-           <a class="mb-cta mb-cta-secondary" href="#/blocks">${t.block.allBlocks}</a>
+           <a class="mb-cta" href="${sitePath('subscribe/', lang)}">${esc(fill(t.block.openBlock, { name: name(block) }))}</a>
+           <a class="mb-cta mb-cta-secondary" href="${sitePath('blocks/', lang)}">${t.block.allBlocks}</a>
          </div>
          <p>${esc(t.block.question.split('%handle%')[0])}<bdi dir="ltr"><a href="${esc(config.telegramUrl)}" target="_blank" rel="noreferrer">${esc(config.telegramHandle || '@Ahmed_3bdelhalem')}</a></bdi>${esc(t.block.question.split('%handle%')[1] || '')}</p>`));
     return parts.join('');
@@ -314,48 +321,127 @@
     ].join('');
   }
 
-  function topbar(path, t) {
+  function topbar(route, t) {
     const links = [
-      ['#/', t.nav.home, path === '/'],
-      ['#/blocks', t.nav.blocks, path === '/blocks' || path.startsWith('/blocks/')],
-      ['#/subscribe', t.nav.subscribe, path === '/subscribe'],
+      ['', t.nav.home, route === ''],
+      ['blocks/', t.nav.blocks, route === 'blocks/' || route.startsWith('blocks/')],
+      ['subscribe/', t.nav.subscribe, route === 'subscribe/'],
     ];
     return `<div class="mb-topbar">
       <nav class="mb-nav" aria-label="${t.nav.label}">${links
-        .map(([href, label, active]) => `<a href="${href}"${active ? ' aria-current="page"' : ''}>${label}</a>`)
+        .map(([target, label, active]) => `<a href="${sitePath(target, lang)}"${active ? ' aria-current="page"' : ''}>${label}</a>`)
         .join('')}</nav>
       <div class="mb-lang" role="group" aria-label="${t.switchLabel}">
-        <button type="button" data-lang="ar" aria-pressed="${lang === 'ar'}" lang="ar">عربي</button>
-        <button type="button" data-lang="en" aria-pressed="${lang === 'en'}" lang="en">English</button>
+        <a href="${sitePath(route, 'ar')}" hreflang="ar" lang="ar"${lang === 'ar' ? ' aria-current="true"' : ''}>عربي</a>
+        <a href="${sitePath(route, 'en')}" hreflang="en" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>English</a>
       </div>
     </div>`;
   }
 
-  function render() {
-    const t = T[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = t.dir;
-    const path = (location.hash.replace(/^#/, '') || '/').replace(/\/+$/, '') || '/';
-    const blockSlug = path.startsWith('/blocks/') ? path.slice('/blocks/'.length) : '';
-    app.dataset.page = path === '/' ? 'home' : path === '/blocks' ? 'blocks' : path === '/subscribe' ? 'subscribe' : path.startsWith('/blocks/') ? 'block' : 'other';
-    if (blockSlug) app.dataset.block = blockSlug; else delete app.dataset.block;
-    let body;
-    if (path === '/') body = home(t);
-    else if (path === '/blocks') body = blocksPage(t);
-    else if (path.startsWith('/blocks/')) body = blockPage(path.slice('/blocks/'.length), t);
-    else if (path === '/subscribe') body = subscribePage(t);
-    else body = group('', t.blocks.title, `<a class="mb-cta mb-cta-secondary" href="#/">${t.nav.home}</a>`);
-
-    app.innerHTML = `${topbar(path, t)}${body}<p class="mb-closing">${t.closing}</p>`;
-    app.querySelectorAll('[data-lang]').forEach((button) => {
-      button.addEventListener('click', () => {
-        lang = button.getAttribute('data-lang') === 'en' ? 'en' : 'ar';
-        try { localStorage.setItem('medblocks-lang', lang); } catch (e) { /* private mode */ }
-        render();
-      });
-    });
+  /* عناوين ووصف كل صفحة، لكل لغة، عشان جوجل واللينكات المشتركة. */
+  function meta(route, t) {
+    const block = route.startsWith('blocks/') ? findBlock(route.slice('blocks/'.length, -1)) : null;
+    if (route === '') {
+      return {
+        title: `MedBlocks — ${t.home.title}`,
+        description: t.home.intro,
+      };
+    }
+    if (route === 'blocks/') {
+      return {
+        title: `${t.blocks.title} · ${t.blockCount(blocks.length)} — MedBlocks`,
+        description: `${t.blockCount(blocks.length)} · ${t.lessonCount(totalLessons)}. ${fill(t.blocks.intro, { price: t.price })}`,
+      };
+    }
+    if (block) {
+      const place = where(block);
+      return {
+        title: `${name(block)} (${subName(block)}) — MedBlocks`,
+        description: `${summary(block)}${place ? ` ${place}.` : ''} ${t.lessonCount(block.lessons.length)}.`,
+      };
+    }
+    if (route === 'subscribe/') {
+      return {
+        title: `${t.subscribe.title} · ${t.price} — MedBlocks`,
+        description: t.subscribe.intro,
+      };
+    }
+    return { title: `MedBlocks — ${t.home.title}`, description: t.home.intro };
   }
 
-  window.addEventListener('hashchange', render);
-  render();
+  function pageKind(route) {
+    if (route === '') return { page: 'home', block: '' };
+    if (route === 'blocks/') return { page: 'blocks', block: '' };
+    if (route === 'subscribe/') return { page: 'subscribe', block: '' };
+    if (route.startsWith('blocks/')) return { page: 'block', block: route.slice('blocks/'.length, -1) };
+    return { page: 'other', block: '' };
+  }
+
+  /* بيرجّع الصفحة كاملة كبيانات: المحتوى والعنوان والوصف والكانونيكال. */
+  function renderPage(pageLang, route) {
+    lang = pageLang === 'en' ? 'en' : 'ar';
+    const t = T[lang];
+    const kind = pageKind(route);
+    let body;
+    if (kind.page === 'home') body = home(t);
+    else if (kind.page === 'blocks') body = blocksPage(t);
+    else if (kind.page === 'block') body = blockPage(kind.block, t);
+    else if (kind.page === 'subscribe') body = subscribePage(t);
+    else body = group('', t.blocks.title, `<a class="mb-cta mb-cta-secondary" href="${sitePath('', lang)}">${t.nav.home}</a>`);
+    const info = meta(route, t);
+    return {
+      lang,
+      dir: t.dir,
+      route,
+      page: kind.page,
+      block: kind.block,
+      title: info.title,
+      description: info.description,
+      canonical: siteUrl(route, lang),
+      alternates: { ar: siteUrl(route, 'ar'), en: siteUrl(route, 'en') },
+      body: `${topbar(route, t)}${body}<p class="mb-closing">${t.closing}</p>`,
+    };
+  }
+
+  /* المسار الحالي → اللغة والصفحة */
+  function parseLocation(pathname) {
+    let rest = pathname.indexOf(SITE.base) === 0 ? pathname.slice(SITE.base.length) : pathname.replace(/^\/+/, '');
+    let pageLang = 'ar';
+    if (rest === 'en' || rest.indexOf('en/') === 0) {
+      pageLang = 'en';
+      rest = rest.slice(2).replace(/^\/+/, '');
+    }
+    rest = rest.replace(/\/+$/, '');
+    return { lang: pageLang, route: rest ? `${rest}/` : '' };
+  }
+
+  /* روابط قديمة بالهاش (#/blocks/cardio) تتحول للمسار الجديد */
+  function legacyHashRedirect() {
+    const hash = location.hash || '';
+    if (hash.indexOf('#/') !== 0) return false;
+    const clean = hash.slice(1).replace(/\/+$/, '');
+    const route = clean === '' ? '' : `${clean.slice(1)}/`;
+    location.replace(sitePath(route, parseLocation(location.pathname).lang));
+    return true;
+  }
+
+  function boot() {
+    if (legacyHashRedirect()) return;
+    const app = document.getElementById('app');
+    if (!app) return;
+    const here = parseLocation(location.pathname);
+    const page = renderPage(here.lang, here.route);
+    document.documentElement.lang = page.lang;
+    document.documentElement.dir = page.dir;
+    document.title = page.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', page.description);
+    app.dataset.page = page.page;
+    if (page.block) app.dataset.block = page.block; else delete app.dataset.block;
+    app.innerHTML = page.body;
+  }
+
+  window.MB = { renderPage, parseLocation, sitePath, siteUrl, SITE, routes: () => ['', 'blocks/', ...blocks.map((block) => `blocks/${block.slug}/`), 'subscribe/'] };
+
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('app')) boot();
 })();
