@@ -1,0 +1,167 @@
+/* التصميم. نفس ألوان وخطوط المنصة. */
+:root {
+    --ink: #4d3533;
+    --ink-2: rgba(77, 53, 51, 0.7);
+    --ink-3: rgba(77, 53, 51, 0.5);
+    --ink-4: rgba(77, 53, 51, 0.2);
+    --hairline: rgba(77, 53, 51, 0.1);
+    --page: #fdfcfb;
+    --raised: #f6f2ef;
+    --white: #ffffff;
+    --teal: #73a89a;
+    --teal-ink: #2f6a5c;
+    --teal-wash: rgba(115, 168, 154, 0.12);
+    --display: "Aime", Georgia, "Times New Roman", serif;
+    --text: "KMR Melange Grotesk", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+html[dir="rtl"] {
+    --display: "Noto Naskh Arabic", "Geeza Pro", "Al Bayan", "Times New Roman", serif;
+    --text: "Noto Sans Arabic", "SF Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: 15px;
+    line-height: 26px;
+    -webkit-text-size-adjust: 100%;
+}
+
+.mb-shell {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+@media (min-width: 768px) {
+    .mb-shell { padding: 0 36px 80px; }
+}
+
+/* التنقل */
+.mb-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--hairline); }
+.mb-lang { display: inline-flex; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
+.mb-lang button { appearance: none; background: transparent; border: 0; padding: 6px 10px; font: inherit; font-size: 12px; line-height: 1; color: var(--ink-2); cursor: pointer; min-height: 32px; }
+.mb-lang button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.mb-nav { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--hairline); }
+.mb-topbar .mb-nav { border-bottom: 0; }
+.mb-nav a { padding: 10px 0; color: var(--ink-2); text-decoration: none; font-size: 14px; }
+.mb-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
+@media (max-width: 600px) { .mb-nav a { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* العناوين */
+.mb-header { display: flex; flex-direction: column; gap: 8px; padding-top: 40px; }
+.mb-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+@media (min-width: 768px) { .mb-title { font-size: 36px; } }
+.mb-fact { margin: 0; font-size: 14px; color: var(--ink-2); }
+.mb-intro { margin: 8px 0 0; font-size: 16px; line-height: 30px; max-width: 46em; }
+
+.mb-group { display: flex; flex-direction: column; gap: 12px; }
+.mb-group-label { margin: 0; font-size: 12px; color: var(--ink-2); }
+.mb-group-heading { margin: 0; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.2; }
+.mb-group p { margin: 0; max-width: 44em; }
+
+/* صورة الغلاف */
+.mb-hero { max-width: 560px; }
+.mb-hero img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--raised); }
+.mb-hero figcaption { margin-top: 6px; font-size: 12px; color: var(--ink-2); }
+
+/* الشبكات */
+.mb-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .mb-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .mb-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.mb-grid-free { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .mb-grid-free { grid-template-columns: 1fr 1fr; } }
+.mb-grid-item { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+/* الشرائح */
+.mb-chip {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+    border-radius: 4px; font-size: 12px; line-height: 1; font-weight: 600;
+    border: 1px solid var(--hairline); color: var(--ink-2); background: var(--raised);
+}
+.mb-chip-free { color: var(--teal-ink); border-color: rgba(115, 168, 154, 0.45); background: var(--teal-wash); }
+
+/* كروت البلوكات */
+.mb-block-card {
+    display: flex; flex-direction: column; gap: 4px; min-width: 0;
+    padding: 16px; border: 1px solid var(--hairline); border-radius: 12px;
+    background: var(--white); color: var(--ink); text-decoration: none;
+    box-shadow: 0 1px 2px rgba(77, 53, 51, 0.05);
+}
+.mb-block-card:hover { border-color: var(--ink-4); }
+.mb-block-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mb-block-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.mb-block-count { font-size: 12px; color: var(--ink-2); }
+.mb-block-title { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 400; line-height: 1.25; }
+.mb-block-term { margin: 0; font-size: 12px; color: var(--ink-2); }
+.mb-block-where { margin: 6px 0 0; font-size: 12px; line-height: 20px; color: var(--ink-2); }
+.mb-block-summary { margin: 0; font-size: 13px; line-height: 22px; color: var(--ink-2); }
+
+/* الدروس */
+.mb-lesson {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    padding: 16px; border: 1px solid var(--hairline); border-radius: 12px;
+    background: var(--white); box-shadow: 0 1px 2px rgba(77, 53, 51, 0.05);
+}
+.mb-lesson-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.mb-kind { font-size: 12px; color: var(--ink-2); }
+.mb-lesson-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.mb-lesson-term { margin: 0 0 12px; font-size: 12px; color: var(--ink-2); }
+.mb-lesson-note { margin: 8px 0 0; font-size: 12px; color: var(--ink-2); }
+.mb-lesson-locked { background: var(--raised); }
+
+/* مكان الفيديو / لينك الفيديو */
+.mb-player {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; aspect-ratio: 16 / 9; width: 100%; border-radius: 12px; overflow: hidden;
+    background: var(--raised); border: 1px dashed var(--ink-4); color: var(--ink-2);
+}
+.mb-player-link { text-decoration: none; color: var(--ink); }
+.mb-player-link:hover { border-color: var(--ink-3); }
+.mb-play { width: 44px; height: 44px; border-radius: 50%; background: var(--white); border: 1px solid var(--hairline); position: relative; margin-bottom: 4px; }
+.mb-play::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    transform: translate(-35%, -50%); width: 0; height: 0;
+    border-top: 7px solid transparent; border-bottom: 7px solid transparent;
+    border-left: 11px solid var(--teal);
+}
+.mb-player-label { font-size: 13px; font-weight: 600; }
+.mb-player-hint { font-size: 11px; color: var(--ink-2); }
+
+/* الأزرار والخطوات */
+.mb-cta {
+    display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+    height: 40px; padding: 0 20px; border-radius: 4px; border: 1px solid var(--ink);
+    background: var(--ink); color: var(--page); font: inherit; font-weight: 400;
+    text-decoration: none; cursor: pointer;
+}
+.mb-cta-secondary { background: transparent; color: var(--ink); border-color: var(--hairline); }
+.mb-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mb-steps { margin: 0; padding-inline-start: 22px; display: flex; flex-direction: column; }
+.mb-steps li { padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.mb-steps li:last-child { border-bottom: 0; }
+
+/* الملاحظات */
+.mb-callout { border: 1px solid var(--hairline); background: var(--raised); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.mb-callout-title { font-size: 13px; font-weight: 600; }
+.mb-callout p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+.mb-owner { border: 1px dashed var(--ink-4); border-radius: 12px; padding: 12px 14px; background: var(--raised); }
+.mb-owner-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+.mb-owner p { margin: 0; font-size: 13px; line-height: 22px; color: var(--ink-2); }
+
+.mb-closing { margin: 0; font-size: 13px; line-height: 24px; color: var(--ink-2); }
+
+/* السعر */
+.mb-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 14px 16px; border: 1px solid rgba(115, 168, 154, 0.45); background: rgba(115, 168, 154, 0.1); border-radius: 12px; }
+.mb-price-amount { font-size: 24px; font-weight: 600; color: #2f6a5c; }
+.mb-price-note { font-size: 13px; color: var(--ink-2); }
