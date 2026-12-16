@@ -126,6 +126,18 @@
     },
   };
 
+
+  const ICON_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const ICONS = {
+    basics: `<svg ${ICON_ATTR}><path d="M12 3.2l8 4.3-8 4.3-8-4.3 8-4.3z"/><path d="M4 12l8 4.3 8-4.3"/><path d="M4 16.4l8 4.3 8-4.3"/></svg>`,
+    msk: `<svg ${ICON_ATTR}><path d="M16.9 10.1c.7-.7 1.7 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .8.7 1.8 0 2.5l-7 7c-.7.7-1.7 0-2.5 0a2.5 2.5 0 0 0 0 5c.3 0 .5.2.5.5a2.5 2.5 0 1 0 5 0c0-.8-.7-1.8 0-2.5z"/></svg>`,
+    cardio: `<svg ${ICON_ATTR}><path d="M12 20.2c-1.2-.8-7-4.4-7-9.1A3.9 3.9 0 0 1 12 8.3a3.9 3.9 0 0 1 7 2.8c0 4.7-5.8 8.3-7 9.1z"/><path d="M7.4 12.6h2.2l1.2-2.4 1.7 4.4 1.2-2h2.9"/></svg>`,
+    renal: `<svg ${ICON_ATTR}><path d="M15.1 4.3c2.6 0 4.6 2.3 4.6 5.5 0 3.9-2.9 6.1-5.3 8-1.1.9-2.6 1-3.5.2-1-.8-1-2.3-.3-3.6.7-1.3.6-2.4 0-3.8-.8-1.8-.3-3.4 1-4.5 1-.9 2.4-1.8 3.5-1.8z"/><path d="M13.4 17.6c0 1.3.6 2.2 1.7 2.8"/></svg>`,
+    git: `<svg ${ICON_ATTR}><path d="M12.2 12.4a1.8 1.8 0 1 1-1.8 1.8 3.6 3.6 0 0 0 3.6 3.6 5.4 5.4 0 0 0 5.4-5.4 7.2 7.2 0 0 0-7.2-7.2A9 9 0 0 0 3.2 14.2"/></svg>`,
+    neuro: `<svg ${ICON_ATTR}><path d="M12 6a3 3 0 0 0-5.2 1.5 3 3 0 0 0-1.5 4.7 3 3 0 0 0 1.3 4.3A3 3 0 0 0 12 18.5"/><path d="M12 6a3 3 0 0 1 5.2 1.5 3 3 0 0 1 1.5 4.7 3 3 0 0 1-1.3 4.3A3 3 0 0 1 12 18.5"/><path d="M12 6v12.5"/><path d="M12 18.5v2.3"/><path d="M9.4 9.6h1.4M9.7 13.4h1.3M13.2 9.6h1.4M13 13.4h1.3"/></svg>`,
+  };
+  const icon = (slug) => `<span class="mb-block-icon">${ICONS[slug] || ''}</span>`;
+
   let lang = 'ar';
   try { lang = localStorage.getItem('medblocks-lang') === 'en' ? 'en' : 'ar'; } catch (e) { lang = 'ar'; }
 
@@ -165,7 +177,7 @@
   function freeLessonCard(lesson, t) {
     const term = lessonTerm(lesson);
     return `<article class="mb-lesson">
-      <div class="mb-lesson-head"><span class="mb-chip mb-chip-free">${t.chipFree}</span><span class="mb-kind">${t.kind[lesson.kind]}</span></div>
+      <div class="mb-lesson-head"><span class="mb-chip mb-chip-free">${t.chipFree}</span><span class="mb-kind mb-kind-${lesson.kind}">${t.kind[lesson.kind]}</span></div>
       <h3 class="mb-lesson-title">${esc(lessonTitle(lesson))}</h3>
       ${term ? `<p class="mb-lesson-term">${esc(term)}</p>` : ''}
       ${player(lesson, t)}
@@ -175,7 +187,7 @@
   function lockedLessonCard(lesson, t) {
     const term = lessonTerm(lesson);
     return `<article class="mb-lesson mb-lesson-locked">
-      <div class="mb-lesson-head"><span class="mb-chip">${t.chipLocked}</span><span class="mb-kind">${t.kind[lesson.kind]}</span></div>
+      <div class="mb-lesson-head"><span class="mb-chip">${t.chipLocked}</span><span class="mb-kind mb-kind-${lesson.kind}">${t.kind[lesson.kind]}</span></div>
       <h3 class="mb-lesson-title">${esc(lessonTitle(lesson))}</h3>
       ${term ? `<p class="mb-lesson-term">${esc(term)}</p>` : ''}
       <p class="mb-lesson-note">${t.lockedNote}</p>
@@ -184,12 +196,12 @@
 
   function blockCard(block, t) {
     const place = where(block);
-    return `<a class="mb-block-card" href="#/blocks/${block.slug}">
+    return `<a class="mb-block-card mb-accent-${block.slug}" href="#/blocks/${block.slug}">
       <div class="mb-block-top">
         <span class="mb-chip${block.free ? ' mb-chip-free' : ''}">${block.free ? t.chipFree : t.price}</span>
         <span class="mb-block-count">${t.lessonCount(block.lessons.length)}</span>
       </div>
-      <h3 class="mb-block-title">${esc(name(block))}</h3>
+      <h3 class="mb-block-title">${icon(block.slug)}<span>${esc(name(block))}</span></h3>
       <p class="mb-block-term">${esc(subName(block))}</p>
       ${place ? `<p class="mb-block-where">${esc(place)}</p>` : ''}
     </a>`;
@@ -201,9 +213,9 @@
       .join('')}</div>`;
   }
 
-  function header(t, title, fact, intro) {
+  function header(t, title, fact, intro, iconHtml) {
     return `<header class="mb-header">
-      <h1 class="mb-title">${esc(title)}</h1>
+      <h1 class="mb-title">${iconHtml || ''}<span>${esc(title)}</span></h1>
       ${fact ? `<p class="mb-fact">${esc(fact)}</p>` : ''}
       ${intro ? `<p class="mb-intro">${esc(intro)}</p>` : ''}
     </header>`;
@@ -224,8 +236,10 @@
   function home(t) {
     const free = blocks.flatMap((block) => block.lessons.filter((lesson) => lesson.free));
     return [
-      header(t, t.home.title, t.home.fact, t.home.intro),
-      `<figure class="mb-hero" style="margin:0"><img src="cover.png" alt="${esc(t.home.heroAlt)}" width="1600" height="900" loading="lazy"><figcaption>${t.home.heroCaption}</figcaption></figure>`,
+      `<section class="mb-hero-panel">
+        ${header(t, t.home.title, t.home.fact, t.home.intro)}
+        <figure class="mb-hero"><img src="cover-art.png" alt="${esc(t.home.heroAlt)}" width="1600" height="900" loading="lazy"><figcaption>${t.home.heroCaption}</figcaption></figure>
+      </section>`,
       group(t.home.freeLabel, t.home.freeHeading,
         `<p>${esc(fill(t.home.freeBody, { price: t.price }))}</p>
          <div class="mb-grid mb-grid-free">${free.map((lesson) => freeLessonCard(lesson, t)).join('')}</div>`),
@@ -253,7 +267,7 @@
     const free = block.lessons.filter((lesson) => lesson.free);
     const locked = block.lessons.filter((lesson) => !lesson.free);
     const place = where(block);
-    const parts = [header(t, name(block), subName(block), place ? `${summary(block)} ${place}.` : summary(block))];
+    const parts = [header(t, name(block), subName(block), place ? `${summary(block)} ${place}.` : summary(block), `<span class="mb-title-icon">${ICONS[block.slug] || ''}</span>`)];
     if (free.length) parts.push(group(t.block.freeLabel, t.block.freeHeading, `<div class="mb-grid">${free.map((lesson) => freeLessonCard(lesson, t)).join('')}</div>`));
     if (locked.length) parts.push(group(t.lessonCount(locked.length), t.block.lockedHeading, `<p>${t.block.lockedBody}</p><div class="mb-grid">${locked.map((lesson) => lockedLessonCard(lesson, t)).join('')}</div>`));
     parts.push(block.free
@@ -305,6 +319,9 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = t.dir;
     const path = (location.hash.replace(/^#/, '') || '/').replace(/\/+$/, '') || '/';
+    const blockSlug = path.startsWith('/blocks/') ? path.slice('/blocks/'.length) : '';
+    app.dataset.page = path === '/' ? 'home' : path === '/blocks' ? 'blocks' : path === '/subscribe' ? 'subscribe' : path.startsWith('/blocks/') ? 'block' : 'other';
+    if (blockSlug) app.dataset.block = blockSlug; else delete app.dataset.block;
     let body;
     if (path === '/') body = home(t);
     else if (path === '/blocks') body = blocksPage(t);
