@@ -19,6 +19,8 @@
       lockedNote: 'بيتفتح لما تفتح البلوك',
       videoSlot: 'مكان الفيديو',
       videoHint: 'الفيديو بيتحط هنا',
+      videoSoon: 'قريب',
+      videoSoonHint: 'الفيديو لسه بيتصور، وهينزل هنا أول ما يخلص.',
       videoPlay: 'اتفرج على الدرس',
       videoOn: { youtube: 'على يوتيوب', vimeo: 'على فيميو', file: 'الفيديو' },
       home: {
@@ -29,12 +31,12 @@
         heroCaption: 'رسم توضيحي',
         freeLabel: 'ابدأ من غير ما تدفع',
         freeHeading: 'الفيديوهان المجانيان',
-        freeBody: 'اتفرج عليهم كامل من غير تسجيل. لو الشرح عجبك، كل بلوك بيتفتح لوحده بـ%price%، دفعة واحدة.',
+        freeBody: 'اتفرج على الفيديو الأول كامل من غير تسجيل، والتاني بيتصور وهينزل هنا. لو الشرح عجبك، كل بلوك بيتفتح لوحده بـ%price%، دفعة واحدة.',
         blocksHeading: 'البلوكات',
         blocksBody: 'كل بلوك فيه الأناتومي والهستولوجي والفسيولوجي اللي بتخصه، %total% درس في المجموع.',
         howLabel: 'طريقة الشغل',
         howHeading: 'إزاي بتشتغل',
-        steps: ['اختار البلوك اللي بتدرسه دلوقتي.', 'شوف الفيديوهين المجانيين، وشوف عناوين باقي دروس البلوك من غير ما تفتحها.', 'افتح البلوك، وتفتح كل فيديوهاته وملفات الأسئلة، وتخش جروب تليجرام للبلوك.'],
+        steps: ['اختار البلوك اللي بتدرسه دلوقتي.', 'شوف الفيديو المجاني، وشوف عناوين باقي دروس البلوك من غير ما تفتحها.', 'افتح البلوك، وتفتح كل فيديوهاته وملفات الأسئلة، وتخش جروب تليجرام للبلوك.'],
         priceLabel: 'السعر',
         priceHeading: 'افتح البلوك',
         priceBody: 'الدفع مرة واحدة للبلوك، مش اشتراك شهري. %price% بتفتح فيديوهات البلوك كلها، وملفات الأسئلة، وجروب تليجرام.',
@@ -46,7 +48,7 @@
         lockedBody: 'دي عناوين الدروس اللي في البلوك. بتتفتح كلها لما تفتح البلوك.',
         priceLabel: 'السعر', openHeading: 'افتح البلوك',
         calloutTitle: '%price% للبلوك، دفعة واحدة',
-        calloutBody: 'بتفتح كل دروس البلوك، وملفات الأسئلة، وجروب تليجرام. ولو لسه بتفكر، الفيديوهين المجانيين بيوروك طريقة الشرح.',
+        calloutBody: 'بتفتح كل دروس البلوك، وملفات الأسئلة، وجروب تليجرام. ولو لسه بتفكر، الفيديو المجاني بيوريك طريقة الشرح.',
         openBlock: 'افتح %name%', allBlocks: 'كل البلوكات',
         question: 'أي سؤال قبل ما تفتح: %handle% على تليجرام.',
         freeHeadingBlock: 'البلوك ده مجاني', freeCalloutTitle: 'من غير ما تدفع',
@@ -63,7 +65,7 @@
         tgLabel: 'تليجرام', tgHeading: 'كلّمنا على تليجرام',
         tgBody: 'أي سؤال قبل ما تدفع، أو بعد ما تفتح البلوك، ابعت على %handle%.', tgCta: 'افتح تليجرام',
       },
-      closing: 'الفيديوهان المجانيان شغالين من غير تسجيل. باقي الدروس لسه بتتصور، وأول ما تنزل بتفتح للي فاتح البلوك.',
+      closing: 'الفيديو المجاني شغال من غير تسجيل. باقي الدروس لسه بتتصور، وأول ما تنزل بتفتح للي فاتح البلوك.',
     },
     en: {
       dir: 'ltr',
@@ -78,6 +80,8 @@
       lockedNote: 'Opens with the block',
       videoSlot: 'Video slot',
       videoHint: 'The lesson video goes here',
+      videoSoon: 'Coming soon',
+      videoSoonHint: 'Still being filmed. It goes up here as soon as it is ready.',
       videoPlay: 'Watch the lesson',
       videoOn: { youtube: 'on YouTube', vimeo: 'on Vimeo', file: 'Video' },
       home: {
@@ -88,12 +92,12 @@
         heroCaption: 'Illustration',
         freeLabel: 'Start free',
         freeHeading: 'The two free videos',
-        freeBody: 'Watch both in full, no sign-up. If the teaching works for you, each block opens on its own for %price%, paid once.',
+        freeBody: 'Watch the first video in full, no sign-up. The second is still being filmed and goes up here. If the teaching works for you, each block opens on its own for %price%, paid once.',
         blocksHeading: 'Blocks',
         blocksBody: 'Each block holds the anatomy, histology and physiology that belong to it, %total% lessons in all.',
         howLabel: 'How it works',
         howHeading: 'How it works',
-        steps: ['Pick the block you are studying right now.', 'Watch the two free videos and read the lesson titles you have not opened yet.', 'Open the block to get every video, the question files and the block’s Telegram group.'],
+        steps: ['Pick the block you are studying right now.', 'Watch the free video and read the lesson titles you have not opened yet.', 'Open the block to get every video, the question files and the block’s Telegram group.'],
         priceLabel: 'Price',
         priceHeading: 'Open a block',
         priceBody: 'One payment per block, not a monthly subscription. %price% opens every video in the block, the question files and the Telegram group.',
@@ -105,7 +109,7 @@
         lockedBody: 'These are the lessons in the block. They all open once you open the block.',
         priceLabel: 'Price', openHeading: 'Open the block',
         calloutTitle: '%price% per block, paid once',
-        calloutBody: 'It opens every lesson in the block, the question files and the Telegram group. If you are still deciding, the two free videos show you how the teaching works.',
+        calloutBody: 'It opens every lesson in the block, the question files and the Telegram group. If you are still deciding, the free video shows you how the teaching works.',
         openBlock: 'Open %name%', allBlocks: 'All blocks',
         question: 'Any question before you open it: %handle% on Telegram.',
         freeHeadingBlock: 'This block is free', freeCalloutTitle: 'Nothing to pay',
@@ -122,7 +126,7 @@
         tgLabel: 'Telegram', tgHeading: 'Message us on Telegram',
         tgBody: 'Any question before you pay, or after you open the block, message %handle%.', tgCta: 'Open Telegram',
       },
-      closing: 'The two free videos are live without sign-up. The rest are still being filmed, and open to anyone holding the block as soon as they land.',
+      closing: 'The free video is live without sign-up. The rest are still being filmed, and open to anyone holding the block as soon as they land.',
     },
   };
 
@@ -160,12 +164,25 @@
   }
 
   function player(lesson, t) {
+    if (lesson.video && lesson.video.provider === 'file') {
+      const poster = lesson.video.poster ? ` poster="${esc(lesson.video.poster)}"` : '';
+      return `<video class="mb-video" controls playsinline preload="metadata"${poster}>
+        <source src="${esc(lesson.video.id)}" type="video/mp4">
+        <a class="mb-player-link" href="${esc(lesson.video.id)}">${t.videoPlay}</a>
+      </video>`;
+    }
     if (lesson.video) {
       return `<a class="mb-player mb-player-link" href="${esc(videoHref(lesson.video))}" target="_blank" rel="noreferrer">
         <span class="mb-play" aria-hidden="true"></span>
         <span class="mb-player-label">${t.videoPlay}</span>
         <span class="mb-player-hint">${t.videoOn[lesson.video.provider]}</span>
       </a>`;
+    }
+    if (lesson.comingSoon) {
+      return `<div class="mb-player mb-player-soon">
+        <span class="mb-chip mb-chip-soon">${t.videoSoon}</span>
+        <span class="mb-player-hint">${t.videoSoonHint}</span>
+      </div>`;
     }
     return `<div class="mb-player">
       <span class="mb-play" aria-hidden="true"></span>

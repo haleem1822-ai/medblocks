@@ -320,6 +320,17 @@ body::after {
 }
 .mb-player-label { font-size: 13px; font-weight: 600; }
 .mb-player-hint { font-size: 11px; color: var(--ink-2); }
+.mb-player-soon { border-style: dashed; border-color: rgba(31, 94, 110, 0.22); background-image: none; background-color: #f6fafc; gap: 10px; text-align: center; padding: 0 14px; }
+.mb-chip-soon { background: #eef5f8; color: var(--ink-2); }
+
+/* فيديو الدرس المدمج */
+.mb-video {
+    display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px;
+    background: #0d1b1f; object-fit: contain;
+    border: 1px solid rgba(31, 94, 110, 0.10);
+    box-shadow: 0 8px 22px rgba(31, 94, 110, 0.10);
+}
+.mb-video:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
 
 /* الأزرار والخطوات */
 .mb-cta {

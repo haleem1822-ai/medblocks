@@ -5,6 +5,9 @@
    video: { provider: 'vimeo', id: 'VIDEO_ID' }
    أو
    video: { provider: 'file', id: 'https://example.com/lesson.mp4' }
+   ملف mp4 جوه الريبو بيتشغل على الصفحة نفسها (مش لينك برة):
+   video: { provider: 'file', id: 'media/lesson-01.mp4', poster: 'media/lesson-01-poster.jpg' }
+   لو الدرس لسه بيتصور: comingSoon: true
    سيبها فاضية وهيظهر مكان الفيديو. */
 
 window.MEDBLOCKS = {
@@ -24,8 +27,8 @@ window.MEDBLOCKS = {
       summary: 'الحاجتين اللي كل بلوك بعدهم مبني عليهم: مصطلحات الأناتومي، والأنسجة الأساسية الأربعة.', summaryEn: 'The two things every block after it is built on: anatomy terminology and the four basic tissues.',
       free: true,
       lessons: [
-        { title: 'مدخل الأناتومي: المصطلحات والاتجاهات', term: 'Anatomy: terminology and planes', kind: 'anatomy', free: true },
-        { title: 'الأنسجة الأساسية الأربعة', term: 'The four basic tissues', kind: 'histology', free: true },
+        { title: 'مدخل الأناتومي: المصطلحات والاتجاهات', term: 'Anatomy: terminology and planes', kind: 'anatomy', free: true, video: { provider: 'file', id: 'media/lesson-01-anatomy-terminology.mp4', poster: 'media/lesson-01-poster.jpg' } },
+        { title: 'الأنسجة الأساسية الأربعة', term: 'The four basic tissues', kind: 'histology', free: true, comingSoon: true },
       ],
     },
     {
